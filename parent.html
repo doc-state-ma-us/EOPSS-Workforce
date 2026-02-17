@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workforce Diversity Narrative (2022–2025)</title>
+  <meta name="description" content="A scroll-based narrative of workforce diversity trends and Massachusetts population comparisons (2022–2025)." />
+
+  <style>
+    :root{
+      /* Background / surfaces */
+      --bg:#071522;       /* deep navy */
+      --panel:#071b2a;    /* card base */
+      --panel2:#062033;   /* deeper card base */
+
+      /* Text */
+      --text:#e7eefc;
+      --muted:#a9b7d6;
+      --line:rgba(255,255,255,.10);
+
+      /* Palette */
+      --accent:#11c6ff;   /* primary highlight */
+      --accent2:#1089b7;  /* secondary highlight */
+      --accent3:#045072;  /* deeper accent */
+
+      /* Status colors */
+      --warn:#ffcc66;
+      --bad:#ff6b6b;
+
+      --radius:18px;
+      --shadow: 0 18px 55px rgba(0,0,0,.45);
+      --shadow2: 0 12px 30px rgba(0,0,0,.35);
+      --maxw: 1080px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1100px 700px at 18% 0%, rgba(17,198,255,.20), transparent 60%),
+        radial-gradient(900px 600px at 92% 10%, rgba(19,177,231,.14), transparent 58%),
+        radial-gradient(1100px 700px at 50% 115%, rgba(16,137,183,.10), transparent 55%),
+        linear-gradient(180deg, #071522 0%, #06101c 42%, #04080f 100%);
+      overflow-x:hidden;
+    }
+
+    /* Top progress bar */
+    .progress{
+      position:fixed; top:0; left:0; height:4px; width:0%;
+      background: linear-gradient(90deg, #045072 0%, #1089b7 45%, #11c6ff 100%);
+      z-index:9999;
+      box-shadow:0 0 18px rgba(110,168,254,.45);
+    }
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(7,16,34,.85) 0%, rgba(7,16,34,.55) 70%, rgba(7,16,34,0) 100%);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width:220px;
+    }
+    .logo{
+      width:34px;
+      height:34px;
+      border-radius:10px;
+      object-fit:cover;
+      display:block;
+      box-shadow: 0 10px 30px rgba(110,168,254,.25);
+    }
+    .brand h1{
+      font-size:14px; line-height:1.2; margin:0;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:2px 0 0 0;
+      font-size:12px; color:var(--muted);
+    }
+
+    .links{
+      display:flex; gap:10px; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+      transition: all .2s ease;
+    }
+    .links a:hover{
+      color:var(--text);
+      border-color:var(--line);
+      background: rgba(255,255,255,.03);
+    }
+
+    /* CTA button */
+    .ctaWrap{
+      margin-top: 18px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .ctaBtn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.2px;
+      padding:12px 16px;
+      border-radius:999px;
+      color: var(--text);
+      border: 1px solid rgba(17,198,255,.45);
+      background: linear-gradient(90deg, rgba(4,80,114,.28), rgba(17,198,255,.18));
+      box-shadow: 0 10px 28px rgba(17,198,255,.18);
+      position:relative;
+      overflow:hidden;
+      transform: translateZ(0);
+    }
+
+    .ctaBtn:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(260px 120px at 25% 0%, rgba(17,198,255,.28), transparent 65%);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .ctaBtn:hover{
+      border-color: rgba(17,198,255,.75);
+      box-shadow: 0 16px 36px rgba(17,198,255,.24);
+      transform: translateY(-1px);
+    }
+
+    .ctaDot{
+      width:10px; height:10px;
+      border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(17,198,255,.85);
+      animation: pulse 1.25s ease-in-out infinite;
+    }
+
+    @keyframes pulse{
+      0%   { transform: scale(1);   opacity:.65; }
+      50%  { transform: scale(1.35); opacity:1;  }
+      100% { transform: scale(1);   opacity:.65; }
+    }
+
+    /* Hero */
+    .hero{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:48px 18px 26px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr; padding-top:30px}
+      .brand{min-width:auto}
+    }
+    .heroCard{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(15,26,48,.75), rgba(12,22,43,.65));
+      box-shadow: var(--shadow);
+      padding:22px 22px 20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(700px 280px at 22% 0%, rgba(110,168,254,.20), transparent 60%),
+                  radial-gradient(650px 280px at 72% 20%, rgba(126,231,135,.14), transparent 55%);
+      pointer-events:none;
+    }
+    .heroTitle{
+      position:relative;
+      margin:0 0 10px 0;
+      font-size:30px;
+      letter-spacing:-.3px;
+    }
+    .heroSub{
+      position:relative;
+      margin:0 0 18px 0;
+      font-size:14px;
+      color:var(--muted);
+      line-height:1.55;
+      max-width: 66ch;
+    }
+    .chips{
+      position:relative;
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .chip{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+    }
+
+    .sideCard{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(11,18,32,.65), rgba(11,18,32,.35));
+      box-shadow: var(--shadow2);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+      overflow:hidden;
+      position:relative;
+    }
+    .sideCard:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(520px 250px at 65% 10%, rgba(255,204,102,.10), transparent 60%);
+      pointer-events:none;
+    }
+    .kpis{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .kpi{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 12px 10px;
+      background: rgba(255,255,255,.03);
+    }
+    .kpi .label{font-size:11px; color:var(--muted)}
+    .kpi .value{font-size:18px; margin-top:4px}
+    .kpi .note{font-size:11px; margin-top:2px; color:var(--muted)}
+    .hint{
+      position:relative;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.45;
+    }
+    .hint strong{color:var(--text)}
+
+    /* Sections */
+    main{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding: 0 18px 70px;
+    }
+    section{
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,26,48,.55), rgba(12,22,43,.30));
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    section:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(820px 320px at 12% 0%, rgba(110,168,254,.12), transparent 58%);
+      pointer-events:none;
+    }
+
+    .secHeader{
+      position:relative;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:14px;
+    }
+    .secHeader h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-.2px;
+    }
+    .pill{
+      margin-top:2px;
+      font-size:11px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+      white-space:nowrap;
+    }
+
+    .grid{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .text{
+      color:var(--text);
+      line-height:1.65;
+      font-size:14px;
+    }
+    .text p{margin: 0 0 12px 0}
+    .text .muted{color:var(--muted)}
+    .callout{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:14px 14px 12px;
+      background: rgba(255,255,255,.03);
+      margin-top:12px;
+    }
+    .callout .row{
+      display:flex; gap:10px; align-items:flex-start;
+    }
+    .badge{
+      width:30px; height:30px; border-radius:10px;
+      background: rgba(110,168,254,.18);
+      display:flex; align-items:center; justify-content:center;
+      border:1px solid rgba(110,168,254,.28);
+      flex:0 0 auto;
+    }
+    .badge svg{width:16px; height:16px; opacity:.95}
+    .callout h3{
+      margin:0;
+      font-size:13px;
+      letter-spacing:-.1px;
+    }
+    .callout ul{
+      margin:8px 0 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.55;
+    }
+
+    .imgCard{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.02);
+      overflow:hidden;
+    }
+
+    .imgCard img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:16px;
+      cursor: zoom-in;
+    }
+
+    .imgCaption{
+      padding:10px 12px 12px;
+      font-size:12px;
+      color:var(--muted);
+      border-top:1px solid var(--line);
+      background: rgba(0,0,0,.15);
+    }
+
+    /* Subtle divider line */
+    .divider{
+      height:1px;
+      background: var(--line);
+      margin: 10px 0 0;
+    }
+
+    /* Reveal animations */
+    .reveal{
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox overlay */
+    .lightbox{
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(10px);
+    }
+    .lightbox.show{
+      display:flex;
+    }
+    .lightbox img{
+      max-width: min(92vw, 1200px);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.7);
+      cursor: zoom-out;
+    }
+    .lightbox .hint{
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img src="logo_parent.png" alt="Organization logo" class="logo" />
+        <div>
+          <h1>EOPSS Workforce Diversity Narrative</h1>
+          <p>Q4 (2022–2025)</p>
+        </div>
+      </div>
+
+      <nav class="links" aria-label="Top navigation">
+        <a class="ctaBtn" href="index.html">
+          <span class="ctaDot" aria-hidden="true"></span>
+          Back to main page
+          <span aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="heroCard reveal">
+      <h2 class="heroTitle">From headcount trends to equity gaps</h2>
+
+      <p class="heroSub">
+        <strong>This narrative answers one question:</strong> has Secretariat workforce diversity changed?
+        We summarize overall trends, break down minority growth by race, and compare internal gains to
+        Massachusetts demographics to identify where progress is keeping pace-and where it is not.
+      </p>
+
+      <div class="chips" aria-label="Highlights">
+        <span class="chip">Female ↑ steady</span>
+        <span class="chip">Minority ↑ steady</span>
+        <span class="chip">Veterans ↓ gradual</span>
+      </div>
+
+      <div class="divider"></div>
+    </div>
+
+    <aside class="sideCard reveal" aria-label="Quick takeaways">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">Focus area</div>
+          <div class="value">Minority growth</div>
+          <div class="note">By race (4 key groups)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Risk signal</div>
+          <div class="value">Veterans ↓</div>
+          <div class="note">Gradual decline</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Benchmark</div>
+          <div class="value">MA population</div>
+          <div class="note">External reality check</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Outcome</div>
+          <div class="value">Growth gaps</div>
+          <div class="note">Where pace lags</div>
+        </div>
+      </div>
+
+      <div class="hint">
+        <strong>How to read this:</strong> each section shows the chart first, then a short set of takeaways.
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- Section 1 -->
+    <section id="s1" class="reveal">
+      <div class="secHeader">
+        <h2>Section 1 - Overall workforce trends (female, minority, veterans)</h2>
+        <span class="pill">Trend scan</span>
+      </div>
+
+      <div class="grid">
+        <div class="imgCard">
+          <img src="chart1_overall_trends.png" alt="Line chart: female, minority, and veteran headcount over time (2022–2025)" />
+          <div class="imgCaption">Overall headcount trends for female, minority, and veteran employees (2022–2025).</div>
+        </div>
+
+        <div class="text">
+          <p class="muted"><strong>This chart shows</strong> direction of change across three groups over time.</p>
+
+          <div class="callout">
+            <div class="row">
+              <div class="badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m9-9H3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <h3>Key takeaways</h3>
+                <ul>
+                  <li><strong>Female headcount:</strong> increasing.</li>
+                  <li><strong>Minority headcount:</strong> increasing.</li>
+                  <li><strong>Veteran headcount:</strong> declining.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p style="margin-top:12px">
+            <strong>Takeaway:</strong> progress is strongest in female and minority representation; veteran engagement may need renewed focus.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="s2" class="reveal">
+      <div class="secHeader">
+        <h2>Section 2 - Minority representation in the Secretariat</h2>
+        <span class="pill">Internal breakdown</span>
+      </div>
+
+      <div class="grid">
+        <div class="text">
+          <p class="muted"><strong>This chart shows</strong> which race groups drive most minority headcount and how they change over time.</p>
+
+          <div class="callout" style="margin-top:12px">
+            <div class="row">
+              <div class="badge" aria-hidden="true" style="background: rgba(126,231,135,.12); border-color: rgba(126,231,135,.22);">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M3 17 9 11l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <h3>Key takeaways</h3>
+                <ul>
+                  <li><strong>Four groups</strong> carry most minority headcount: <strong>Black, Hispanic, Asian, Two or More</strong>.</li>
+                  <li><strong>All four</strong> show year-over-year growth internally.</li>
+                  <li><strong>Next question:</strong> are Secretariat gains keeping pace with Massachusetts demographics?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="muted" style="margin-top:12px">
+            Next, we compare workforce growth to Massachusetts demographics.
+          </p>
+        </div>
+
+        <div class="imgCard">
+          <img src="chart2_minority_race_bar.png" alt="Bar chart: minority headcount by race across years (2022–2025)" />
+          <div class="imgCaption">Minority headcount by race across 2022–2025.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="s3" class="reveal">
+      <div class="secHeader">
+        <h2>Section 3 - Massachusetts population trend (Census.gov)</h2>
+        <span class="pill">External benchmark</span>
+      </div>
+
+      <div class="grid">
+        <div class="imgCard">
+          <img src="chart3_ma_population_trend.png" alt="Line chart: Massachusetts racial demographics trend (2022–2024)" />
+          <div class="imgCaption">Massachusetts population trend for the four highlighted groups (2022–2024).</div>
+        </div>
+
+        <div class="text">
+          <p class="muted"><strong>This chart shows</strong> Census.gov data is available through 2024, so this benchmark covers 2022–2024.</p>
+
+          <div class="callout">
+            <div class="row">
+              <div class="badge" aria-hidden="true" style="background: rgba(255,204,102,.12); border-color: rgba(255,204,102,.22);">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 9v5m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <h3>Key takeaways</h3>
+                <ul>
+                  <li><strong>All four groups</strong> grow statewide from 2022 to 2024.</li>
+                  <li><strong>Fastest statewide growth:</strong> Hispanic and Two or More Races.</li>
+                  <li><strong>Signal:</strong> Secretariat representation does not yet match the state’s demographic mix.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="muted" style="margin-top:12px">Next, we compare growth rates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="s4" class="reveal">
+      <div class="secHeader">
+        <h2>Section 4 - Growth rate comparison: Secretariat vs. Massachusetts</h2>
+        <span class="pill">Pace check</span>
+      </div>
+
+      <div class="grid">
+        <div class="text">
+          <p class="muted"><strong>This chart shows</strong> percent growth (2022–2024) for Secretariat headcount vs. statewide population.</p>
+
+          <div class="callout" style="margin-top:12px">
+            <div class="row">
+              <div class="badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M8 15l2-3 3 2 4-6 3 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <h3>Key comparison (2022 → 2024)</h3>
+                <ul>
+                  <li><strong>Asian:</strong> Massachusetts 10.20% vs Secretariat 17.53% <span style="color:var(--accent2)"><strong>✔ ahead of pace</strong></span></li>
+                  <li><strong>Hispanic:</strong> Massachusetts 9.63% vs Secretariat 16.75% <span style="color:var(--accent2)"><strong>✔ ahead of pace</strong></span></li>
+                  <li><strong>Black:</strong> Massachusetts 10.02% vs Secretariat 6.53% <span style="color:var(--warn)"><strong>⚠ behind pace</strong></span></li>
+                  <li><strong>Two or More Races:</strong> Massachusetts 16.31% vs Secretariat 12.24% <span style="color:var(--warn)"><strong>⚠ behind pace</strong></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <p style="margin-top:12px">
+            <strong>Takeaway:</strong> gaps are not only in counts, but in growth pace.
+          </p>
+        </div>
+
+        <div class="imgCard">
+          <img src="chart4_growth_comparison.png" alt="Bar chart: Secretariat vs. Massachusetts population growth by race (2022–2024)" />
+          <div class="imgCaption">Growth rate comparison between Secretariat headcount and Massachusetts population (2022–2024).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="s5" class="reveal">
+      <div class="secHeader">
+        <h2>Section 5 - Final interpretation</h2>
+        <span class="pill">So what?</span>
+      </div>
+
+      <div class="text">
+        <div class="callout">
+          <div class="row">
+            <div class="badge" aria-hidden="true" style="background: rgba(110,168,254,.12); border-color: rgba(110,168,254,.22);">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 20h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h3>Key takeaways</h3>
+              <ul>
+                <li><strong>Ahead of pace:</strong> Asian and Hispanic.</li>
+                <li><strong>Behind pace:</strong> Black and Two or More Races.</li>
+                <li><strong>Action:</strong> prioritize recruitment and retention for Black and Two or More Races employees to close the growth gap.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctaWrap">
+          <a class="ctaBtn" href="female.html" target="_blank" rel="noopener">
+            <span class="ctaDot" aria-hidden="true"></span>
+            View the female workforce report
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" alt="Expanded chart" />
+    <div class="hint">Click anywhere (or press ESC) to close</div>
+  </div>
+
+  <script>
+    // Top progress bar
+    const progress = document.getElementById('progress');
+    function updateProgress(){
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      const p = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      progress.style.width = p.toFixed(2) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // Reveal-on-scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Click-to-zoom for all charts inside .imgCard
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    document.querySelectorAll('.imgCard img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('show');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox(){
+      lightbox.classList.remove('show');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    lightbox.addEventListener('click', closeLightbox);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('show')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
